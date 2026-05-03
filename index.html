@@ -1,0 +1,118 @@
+<!-- Declaración de tipo de documento HTML5 -->
+<!doctype html>
+
+<!-- Elemento raíz HTML con idioma en español -->
+<html lang="es">
+  <head>
+    <!-- Especifica la codificación de caracteres UTF-8 para soportar caracteres especiales -->
+    <meta charset="UTF-8" />
+
+    <!-- Meta tag para responsive design - adapta la página a diferentes tamaños de pantalla -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>GitHub Finder - Bootstrap & AJAX</title>
+
+    <!-- Enlace al CSS de Bootstrap 5 desde CDN para estilos y componentes predefinidos -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos personalizados de la aplicación -->
+    <style>
+      /* Color de fondo gris claro para toda la página */
+      body {
+        background-color: #f8f9fa;
+      }
+
+      /* La tarjeta de perfil está oculta por defecto (display: none)
+         Se mostrará solo cuando se haga una búsqueda exitosa con JavaScript */
+      #perfil-card {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Contenedor principal Bootstrap que centraliza el contenido -->
+    <div class="container py-5">
+      <!-- Fila que centra el contenido horizontalmente con Bootstrap -->
+      <div class="row justify-content-center">
+        <!-- Columna que ocupa máximo 6 columnas en pantallas medianas (col-md-6) y centra el texto -->
+        <div class="col-md-6 text-center">
+          <!-- Título principal de la aplicación -->
+          <h1 class="mb-4">Buscador de Desarrolladores</h1>
+
+          <!-- Grupo de entrada con campo de texto y botón de búsqueda -->
+          <div class="input-group mb-3 shadow-sm">
+            <!-- Campo de texto donde el usuario escribe el nombre de usuario de GitHub -->
+            <input
+              type="text"
+              id="username"
+              class="form-control"
+              placeholder="Nombre de usuario en GitHub"
+            />
+
+            <!-- Botón que dispara la búsqueda del usuario en la API de GitHub -->
+            <button class="btn btn-primary" type="button" id="btnBuscar">
+              Buscar
+            </button>
+          </div>
+
+          <!-- TARJETA DE PERFIL - Se muestra solo cuando la búsqueda es exitosa -->
+          <div id="perfil-card" class="card shadow mt-4">
+            <div class="card-body">
+              <!-- Imagen de perfil (avatar) del usuario - se rellena dinámicamente con JavaScript -->
+              <img
+                id="avatar"
+                src=""
+                alt="Avatar"
+                class="rounded-circle mb-3"
+                style="width: 120px"
+              />
+
+              <!-- Nombre del usuario obtenido de GitHub -->
+              <h3 id="nombre" class="card-title"></h3>
+
+              <!-- Biografía del usuario (si existe) -->
+              <p id="bio" class="text-muted"></p>
+
+              <!-- Badges que muestran estadísticas del usuario: seguidores y repositorios -->
+              <div class="d-flex justify-content-around my-3">
+                <!-- Muestra el número de seguidores -->
+                <span class="badge bg-info text-dark" id="seguidores"></span>
+
+                <!-- Muestra el número de repositorios públicos -->
+                <span class="badge bg-secondary" id="repos"></span>
+              </div>
+
+              <!-- Botón que enlaza al perfil de GitHub del usuario (se abre en una nueva pestaña) -->
+              <a
+                id="perfil-url"
+                href="#"
+                target="_blank"
+                class="btn btn-outline-dark btn-sm"
+                >Ver Perfil GitHub</a
+              >
+            </div>
+          </div>
+
+          <!-- MENSAJE DE ERROR - Se muestra cuando el usuario no es encontrado -->
+          <div
+            id="error-msg"
+            class="alert alert-danger mt-3 d-none"
+            role="alert"
+          >
+            Usuario no encontrado. Intenta con otro.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script de Bootstrap (proporciona funcionalidad para componentes interactivos) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Nuestro script personalizado que contiene la lógica de la aplicación -->
+    <script src="script.js"></script>
+  </body>
+</html>
